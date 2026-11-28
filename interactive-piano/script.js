@@ -16,31 +16,40 @@ const keyboardMap = {
   k: 'key-c5',
 };
 
+const getPianoKey = (key) => {
+  const pressedKey = key.toLowerCase();
+  const pianoKeyId = keyboardMap[pressedKey];
+
+  if (!pianoKeyId) {
+    return null;
+  }
+
+  const pianoKey = document.getElementById(pianoKeyId);
+
+  return pianoKey;
+};
+
 const handleKeyDown = (event) => {
   if (event.repeat) {
     return;
   }
 
-  const pressedKey = event.key.toLowerCase();
-  const pianoKeyId = keyboardMap[pressedKey];
+  const pianoKey = getPianoKey(event.key);
 
-  if (!pianoKeyId) {
+  if (!pianoKey) {
     return;
   }
 
-  const pianoKey = document.getElementById(pianoKeyId);
   pianoKey.classList.add('piano__key--active');
 };
 
 const handleKeyUp = (event) => {
-  const pressedKey = event.key.toLowerCase();
-  const pianoKeyId = keyboardMap[pressedKey];
+  const pianoKey = getPianoKey(event.key);
 
-  if (!pianoKeyId) {
+  if (!pianoKey) {
     return;
   }
 
-  const pianoKey = document.getElementById(pianoKeyId);
   pianoKey.classList.remove('piano__key--active');
 };
 
