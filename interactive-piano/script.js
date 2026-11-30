@@ -20,12 +20,9 @@ const getPianoKey = (key) => {
   const pressedKey = key.toLowerCase();
   const pianoKeyId = keyboardMap[pressedKey];
 
-  if (!pianoKeyId) {
-    return null;
-  }
+  if (!pianoKeyId) return null;
 
   const pianoKey = document.getElementById(pianoKeyId);
-
   return pianoKey;
 };
 
