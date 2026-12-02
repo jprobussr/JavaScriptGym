@@ -20,7 +20,9 @@ const getPianoKey = (key) => {
   const pressedKey = key.toLowerCase();
   const pianoKeyId = keyboardMap[pressedKey];
 
-  if (!pianoKeyId) return null;
+  if (!pianoKeyId) {
+    return null;
+  }
 
   const pianoKey = document.getElementById(pianoKeyId);
   return pianoKey;
@@ -50,5 +52,22 @@ const handleKeyUp = (event) => {
   pianoKey.classList.remove('piano__key--active');
 };
 
+const handleMouseDown = (event) => {
+  const pianoKey = event.currentTarget;
+
+  pianoKey.classList.add('piano__key--active');
+};
+
+const handleMouseUp = (event) => {
+  const pianoKey = event.currentTarget;
+  console.log('Mouse released:', pianoKey);
+  pianoKey.classList.remove('piano__key--active');
+};
+
 document.addEventListener('keydown', handleKeyDown);
 document.addEventListener('keyup', handleKeyUp);
+
+pianoKeys.forEach((key) => {
+  key.addEventListener('mousedown', handleMouseDown);
+  key.addEventListener('mouseup', handleMouseUp);
+});
