@@ -28,6 +28,10 @@ const getPianoKey = (key) => {
   return pianoKey;
 };
 
+const activatePianoKey = (key) => {
+  key.classList.add('piano__key--active');
+};
+
 const handleKeyDown = (event) => {
   if (event.repeat) {
     return;
@@ -39,7 +43,7 @@ const handleKeyDown = (event) => {
     return;
   }
 
-  pianoKey.classList.add('piano__key--active');
+  activatePianoKey(pianoKey);
 };
 
 const handleKeyUp = (event) => {
@@ -55,7 +59,7 @@ const handleKeyUp = (event) => {
 const handleMouseDown = (event) => {
   const pianoKey = event.currentTarget;
 
-  pianoKey.classList.add('piano__key--active');
+  activatePianoKey(pianoKey);
 };
 
 const handleMouseUp = (event) => {
@@ -64,10 +68,19 @@ const handleMouseUp = (event) => {
   pianoKey.classList.remove('piano__key--active');
 };
 
+const handleWindowBlur = () => {
+  pianoKeys.forEach((key) => {
+    key.classList.remove('piano__key--active');
+  });
+};
+
 document.addEventListener('keydown', handleKeyDown);
 document.addEventListener('keyup', handleKeyUp);
 
 pianoKeys.forEach((key) => {
   key.addEventListener('mousedown', handleMouseDown);
   key.addEventListener('mouseup', handleMouseUp);
+  key.addEventListener('mouseleave', handleMouseUp);
 });
+
+window.addEventListener('blur', handleWindowBlur);
