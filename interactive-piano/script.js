@@ -32,6 +32,10 @@ const activatePianoKey = (key) => {
   key.classList.add('piano__key--active');
 };
 
+const deactivatePianoKey = (key) => {
+  key.classList.remove('piano__key--active');
+};
+
 const handleKeyDown = (event) => {
   if (event.repeat) {
     return;
@@ -53,7 +57,7 @@ const handleKeyUp = (event) => {
     return;
   }
 
-  pianoKey.classList.remove('piano__key--active');
+  deactivatePianoKey(pianoKey);
 };
 
 const handleMouseDown = (event) => {
@@ -64,13 +68,13 @@ const handleMouseDown = (event) => {
 
 const handleMouseUp = (event) => {
   const pianoKey = event.currentTarget;
-  console.log('Mouse released:', pianoKey);
-  pianoKey.classList.remove('piano__key--active');
+
+  deactivatePianoKey(pianoKey);
 };
 
 const handleWindowBlur = () => {
   pianoKeys.forEach((key) => {
-    key.classList.remove('piano__key--active');
+    deactivatePianoKey(key);
   });
 };
 
