@@ -16,6 +16,8 @@ const keyboardMap = {
   k: 'key-c5',
 };
 
+const activeInputs = new Map();
+
 const getPianoKey = (key) => {
   const pressedKey = key.toLowerCase();
   const pianoKeyId = keyboardMap[pressedKey];
@@ -28,12 +30,29 @@ const getPianoKey = (key) => {
   return pianoKey;
 };
 
-const activatePianoKey = (key) => {
+const activatePianoKey = (key, source) => {
+  if (!activeInputs.has(key)) {
+    activeInputs.set(key, new Set());
+  }
+  const sources = activeInputs.get(key);
+  sources.add(source);
+  console.log(sources);
+  console.log(activeInputs);
   key.classList.add('piano__key--active');
 };
 
-const deactivatePianoKey = (key) => {
-  key.classList.remove('piano__key--active');
+const deactivatePianoKey = (key, source) => {
+  const sources = activeInputs.get(key);
+  if (!sources) {
+    return;
+  }
+
+  sources.delete(source);
+
+  if (sources.size === 0) {
+    key.classList.remove('piano__key--active');
+    activeInputs.delete(key);
+  }
 };
 
 const handleKeyDown = (event) => {
@@ -47,7 +66,7 @@ const handleKeyDown = (event) => {
     return;
   }
 
-  activatePianoKey(pianoKey);
+  activatePianoKey(pianoKey, 'keyboard');
 };
 
 const handleKeyUp = (event) => {
@@ -63,7 +82,7 @@ const handleKeyUp = (event) => {
 const handleMouseDown = (event) => {
   const pianoKey = event.currentTarget;
 
-  activatePianoKey(pianoKey);
+  activatePianoKey(pianoKey, 'mouse');
 };
 
 const handleMouseUp = (event) => {
