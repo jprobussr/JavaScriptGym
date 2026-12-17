@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ParcelTrack</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1 class="app__title">ParcelTrack</h1>
+        <p class="app__description">Track your package in seconds.</p>
+      </header>
+
+      <form id="tracking-form" class="tracking-form">
+        <div class="tracking-form__group">
+          <label for="tracking-number" class="tracking-form__label"
+            >Tracking Number</label
+          >
+          <input
+            type="text"
+            class="tracking-form__input"
+            id="tracking-number"
+            name="trackingNumber"
+            placeholder="Enter tracking number"
+            required
+          />
+        </div>
+        <button class="tracking-form__button" type="submit">
+          Track Package
+        </button>
+      </form>
+
+      <section class="tracking-result" aria-labelledby="tracking-result-title">
+        <h2 class="tracking-result__title" id="tracking-result-title">
+          Tracking Status
+        </h2>
+        <p class="tracking-result__message" id="tracking-message" role="status">
+          Enter a tracking number to locate your package.
+        </p>
+      </section>
+
+      <section class="tracking-help" aria-labelledby="tracking-help-title">
+        <h2 class="tracking-help__title" id="tracking-help-title">
+          Sample Tracking Numbers
+        </h2>
+        <ul class="tracking-help__list">
+          <li class="tracking-help__item">PT1001 - Delivered</li>
+          <li class="tracking-help__item">PT1002 - Out for delivery</li>
+          <li class="tracking-help__item">PT1003 - In transit</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,283 @@
+:root {
+  --color-bg: #1b2330;
+  --color-surface: #283241;
+  --color-surface-alt: #222c3a;
+  --color-accent: #60a5fa;
+  --color-accent-hover: #93c5fd;
+  --color-text: #e2e8f0;
+  --color-text-muted: #aab4c2;
+  --color-border: #3e4b5c;
+  --color-button-text: #142033;
+  --color-success: #4ade80;
+  --color-error: #f87171;
+  --color-pending: #fbbf24;
+  --color-shadow: rgba(0, 0, 0, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  padding: 4rem 2rem;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* =========================
+   Application Layout
+========================= */
+
+.app {
+  width: 100%;
+  max-width: 64rem;
+  margin: 4rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+.app__header {
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.app__title {
+  font-size: clamp(3.6rem, 6vw, 4.8rem);
+  font-weight: 700;
+  letter-spacing: -0.15rem;
+  line-height: 1.2;
+  color: var(--color-accent);
+  margin-bottom: 1rem;
+}
+
+.app__description {
+  font-size: 1.7rem;
+  color: var(--color-text-muted);
+}
+
+/* =========================
+   Tracking Form
+========================= */
+
+.tracking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.6rem;
+  padding: 3rem;
+  box-shadow: 0 0.8rem 2.4rem var(--color-shadow);
+}
+
+.tracking-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.tracking-form__label {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.tracking-form__input {
+  width: 100%;
+  min-height: 5.2rem;
+  padding: 1.2rem 1.6rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 0.8rem;
+  transition: border-color 0.2s ease;
+}
+
+.tracking-form__input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.tracking-form__input:hover {
+  border-color: var(--color-accent);
+}
+
+.tracking-form__input:focus {
+  border-color: var(--color-accent);
+}
+
+.tracking-form__button {
+  width: 100%;
+  min-height: 5.2rem;
+  padding: 1.2rem 2rem;
+  background-color: var(--color-accent);
+  color: var(--color-button-text);
+  border: none;
+  border-radius: 0.8rem;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tracking-form__button:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+.tracking-form__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   Tracking Result
+========================= */
+
+.tracking-result {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.6rem;
+  padding: 3rem;
+  box-shadow: 0 0.8rem 2.4rem var(--color-shadow);
+}
+
+.tracking-result__title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1.6rem;
+}
+
+.tracking-result__message {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  border-left: 0.4rem solid var(--color-border);
+  border-radius: 0.6rem;
+  padding: 1.6rem;
+  overflow-wrap: anywhere;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* =========================
+   Tracking States
+========================= */
+
+.tracking-result__message--pending {
+  color: var(--color-pending);
+  border-left-color: var(--color-pending);
+}
+
+.tracking-result__message--success {
+  color: var(--color-success);
+  border-left-color: var(--color-success);
+}
+
+.tracking-result__message--error {
+  color: var(--color-error);
+  border-left-color: var(--color-error);
+}
+
+/* =========================
+   Tracking Help
+========================= */
+
+.tracking-help {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.6rem;
+  padding: 2.4rem 3rem;
+}
+
+.tracking-help__title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 1.6rem;
+}
+
+.tracking-help__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tracking-help__item {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 0.8rem;
+  padding: 1.2rem 1.6rem;
+  font-size: 1.4rem;
+}
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 480px) {
+  body {
+    padding: 2rem 1.6rem;
+  }
+
+  .app {
+    margin: 2rem auto;
+    gap: 1.6rem;
+  }
+
+  .app__header {
+    margin-bottom: 0.8rem;
+  }
+
+  .app__description {
+    font-size: 1.5rem;
+  }
+
+  .tracking-form,
+  .tracking-result,
+  .tracking-help {
+    padding: 2rem;
+  }
+}
+
+/* =========================
+   Reduced Motion
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .tracking-form__input,
+  .tracking-form__button,
+  .tracking-result__message {
+    transition: none;
+  }
+
+  .tracking-form__button:hover:not(:disabled) {
+    transform: none;
+  }
+}
