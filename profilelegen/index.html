@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ProfileGen</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 class="app-header__title">ProfileGen</h1>
+      <p class="app-header__description">Random User Profile Generator</p>
+    </header>
+
+    <main class="app-main">
+      <article class="profile-card">
+        <div class="profile-card__identity">
+          <img
+            id="profile-image"
+            width="128"
+            height="128"
+            alt="User profile portrait"
+            class="profile-card__image"
+            hidden
+          />
+          <h2 class="profile-card__name" id="profile-name">
+            No profile generated
+          </h2>
+          <p class="profile-card__location" id="profile-location">
+            Location unavailable
+          </p>
+        </div>
+
+        <dl class="profile-card__details">
+          <div class="profile-card__detail">
+            <dt class="profile-card__label">Email</dt>
+            <dd class="profile-card__value" id="profile-email">Unavailable</dd>
+          </div>
+          <div class="profile-card__detail">
+            <dt class="profile-card__label">Phone</dt>
+            <dd class="profile-card__value" id="profile-phone">Unavailable</dd>
+          </div>
+        </dl>
+        <div class="profile-card__actions">
+          <button
+            class="profile-card__button"
+            id="generate-profile-btn"
+            type="button"
+          >
+            Generate New Profile
+          </button>
+          <p class="profile-card__status" id="profile-status" role="status">
+            Click the button to generate a profile.
+          </p>
+        </div>
+      </article>
+    </main>
+    <footer class="app-footer">
+      <p class="app-footer__text">
+        Powered by
+        <a
+          href="https://randomuser.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="app-footer__link"
+          >Random User API</a
+        >
+      </p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
