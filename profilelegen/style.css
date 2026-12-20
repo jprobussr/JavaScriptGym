@@ -194,3 +194,59 @@ body {
 .profile-card__status--error {
   color: var(--color-error);
 }
+
+.app-footer {
+  text-align: center;
+  padding: 2rem;
+}
+
+.app-footer__text {
+  font-size: 1.3rem;
+  color: var(--color-text-muted);
+}
+
+.app-footer__link {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.app-footer__link:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+.app-footer__link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 0.2rem;
+}
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 3rem 1.6rem 1.6rem;
+  }
+
+  .app-header__title {
+    font-size: 3rem;
+  }
+
+  .app-main {
+    padding: 1.6rem;
+  }
+
+  .profile-card {
+    padding: 2.4rem;
+  }
+
+  .profile-card__name {
+    font-size: 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-card__button,
+  .app-footer__link {
+    transition: none;
+  }
+}

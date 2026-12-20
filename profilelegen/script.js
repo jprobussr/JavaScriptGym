@@ -1,3 +1,11 @@
+const profileImage = document.getElementById('profile-image');
+const profileName = document.getElementById('profile-name');
+const profileLocation = document.getElementById('profile-location');
+const profileEmail = document.getElementById('profile-email');
+const profilePhone = document.getElementById('profile-phone');
+const generateButton = document.getElementById('generate-profile-btn');
+const profileStatus = document.getElementById('profile-status');
+
 const API_URL = 'https://randomuser.me/api/';
 
 const fetchRandomUser = async () => {
@@ -18,13 +26,36 @@ const fetchRandomUser = async () => {
   return { fullName, email, phone, city, country, profileImage };
 };
 
+const renderProfile = (profile) => {
+  profileName.textContent = profile.fullName;
+  profileLocation.textContent = `${profile.city}, ${profile.country}`;
+  profileEmail.textContent = profile.email;
+  profilePhone.textContent = profile.phone;
+  profileImage.src = profile.profileImage;
+  profileImage.alt = `Portrait of ${profile.fullName}`;
+  profileImage.hidden = false;
+};
+
 const handleGenerateProfile = async () => {
+  generateButton.disabled = true;
+  profileStatus.textContent = 'Generating profile...';
+  profileStatus.className =
+    'profile-card__status profile-card__status--pending';
+
   try {
     const profile = await fetchRandomUser();
-    console.log(profile);
+    renderProfile(profile);
+    profileStatus.textContent = 'Profile generated successfully.';
+    profileStatus.className = 'profile-card__status profile-card__status--success';
   } catch (error) {
     console.error(error.message);
+    profileStatus.textContent = error.message;
+    profileStatus.className = 'profile-card__status profile-card__status--error';
+  } finally {
+    generateButton.disabled = false;
   }
 };
+
+generateButton.addEventListener('click', handleGenerateProfile);
 
 handleGenerateProfile();
