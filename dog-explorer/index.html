@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dog Explorer</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 class="app-header__title">Dog Explorer</h1>
+      <p class="app-header__description">
+        Discover dog breeds from around the world.
+      </p>
+    </header>
+
+    <main class="app-main">
+      <section class="dog-controls" aria-labelledby="controls-title">
+        <h2 class="dog-controls__title" id="controls-title">
+          Explore Dog Breeds
+        </h2>
+        <div class="dog-controls__group">
+          <label for="breed-select" class="dog-controls__label"
+            >Select a Breed</label
+          >
+          <select name="breed" id="breed-select" class="dog-controls__select">
+            <option value="random">Random Breed</option>
+          </select>
+        </div>
+        <button
+          type="button"
+          class="dog-controls__button"
+          id="generate-dog-btn"
+        >
+          Generate Dog Image
+        </button>
+      </section>
+
+      <section aria-labelledby="display-title" class="dog-display">
+        <h2 class="dog-display__title" id="display-title">Dog of the Day</h2>
+        <div class="dog-display__image-container">
+          <img
+            src=""
+            alt="Dog photograph"
+            class="dog-display__image"
+            id="dog-image"
+            hidden
+          />
+          <p id="dog-placeholder" class="dog-display__placeholder">
+            Generate an image to discover a dog.
+          </p>
+        </div>
+        <p class="dog-display__status" role="status">
+          Select a breed or generate a random dog image.
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p class="app-footer__text">
+        Powered by the
+        <a href="https://dog.ceo/dog-api/" target="_blank" rel="noopener noreferrer" class="app-footer__link">Dog CEO API</a>
+      </p>
+    </footer>
+  </body>
+</html>
