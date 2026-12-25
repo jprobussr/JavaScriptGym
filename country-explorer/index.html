@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Country Explorer</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <h1 class="app-header__title">Country Explorer</h1>
+      <p class="app-header__description">
+        Discover countries around the world.
+      </p>
+    </header>
+    <main class="app-main">
+      <form class="search-form" id="search-form">
+        <label for="country-input" class="search-form__label"
+          >Search for a country
+        </label>
+        <div class="search-form__controls">
+          <input
+            type="search"
+            class="search-form__input"
+            id="country-input"
+            name="country"
+            placeholder="e.g., Japan, Canada, Germany"
+            required
+          />
+          <button class="search-form__button" type="submit" id="search-button">
+            Search
+          </button>
+        </div>
+      </form>
+
+      <article class="country-card" id="country-card" hidden>
+        <div class="country-card__identity">
+          <img
+            alt="Country flag"
+            width="160"
+            height="100"
+            class="country-card__flag"
+            id="country-flag"
+          />
+          <div class="country-card__heading">
+            <h2 class="country-card__name" id="country-name">Country name</h2>
+            <p class="country-card__official-name" id="country-official-name">
+              Official country name
+            </p>
+            <p class="country-card__region" id="country-region">Region</p>
+          </div>
+        </div>
+
+        <dl class="country-card__details">
+          <div class="country-card__detail">
+            <dt class="country-card__label">Capital</dt>
+            <dd class="country-card__value" id="country-capital">
+              Unavailable
+            </dd>
+          </div>
+          <div class="country-card__detail">
+            <dt class="country-card__label">Population</dt>
+            <dd class="country-card__value" id="country-population">
+              Unavailable
+            </dd>
+          </div>
+          <div class="country-card__detail">
+            <dt class="country-card__label">Languages</dt>
+            <dd class="country-card__value" id="country-languages">
+              Unavailable
+            </dd>
+          </div>
+
+          <div class="country-card__detail">
+            <dt class="country-card__label">Currencies</dt>
+            <dd class="country-card__value" id="country-currencies">
+              Unavailable
+            </dd>
+          </div>
+
+          <div class="country-card__detail">
+            <dt class="country-card__label">Area</dt>
+            <dd class="country-card__value" id="country-area">Unavailable</dd>
+          </div>
+
+          <div class="country-card__detail">
+            <dt class="country-card__label">Subregion</dt>
+            <dd class="country-card__value" id="country-subregion">
+              Unavailable
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </main>
+  </body>
+</html>
