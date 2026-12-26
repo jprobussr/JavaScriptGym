@@ -34,6 +34,10 @@
         </div>
       </form>
 
+      <p class="app-status" id="app-status" role="status">
+        Enter a country name to begin exploring.
+      </p>
+
       <article class="country-card" id="country-card" hidden>
         <div class="country-card__identity">
           <img
@@ -91,7 +95,22 @@
             </dd>
           </div>
         </dl>
+
+        <section class="country-card__borders" aria-labelledby="borders-title">
+          <h3 class="country-card__borders-title" id="borders-title">
+            Bordering countries
+          </h3>
+
+          <ul class="country-card__borders-list" id="country-borders"></ul>
+        </section>
       </article>
     </main>
+
+    <footer class="app-footer">
+      <p class="app-footer__text">
+        Powered by
+        <a href="https://restcountries.com/" class="app-footer__link" target="_blank" rel="noopener noreferrer">REST Countries API</a>
+      </p>
+    </footer>
   </body>
 </html>
