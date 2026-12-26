@@ -1,0 +1,76 @@
+/* ========================================
+   CSS RESET
+======================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ========================================
+   COLOR DESIGN TOKENS
+======================================== */
+
+:root {
+  /* Backgrounds */
+  --color-bg: #1b2330;
+  --color-surface: #283241;
+  --color-surface-alt: #222c3a;
+
+  /* Accent colors */
+  --color-accent: #60a5fa;
+  --color-accent-hover: #93c5fd;
+
+  /* Text colors */
+  --color-text: #e2e8f0;
+  --color-text-muted: #aab4c2;
+
+  /* Border color */
+  --color-border: #3e4b5c;
+
+  /* Application states */
+  --color-success: #4ade80;
+  --color-error: #f87171;
+  --color-pending: #fbbf24;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
