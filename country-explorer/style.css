@@ -72,5 +72,27 @@ button:disabled {
 }
 
 [hidden] {
-    display: none !important;
+  display: none !important;
+}
+
+.app-header {
+  background-color: var(--color-surface-alt);
+  padding: 3.2rem 2rem;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__title {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+  margin-bottom: 0.8rem;
+}
+
+.app-header__description {
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-muted);
 }
